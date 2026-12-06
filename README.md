@@ -1,4 +1,8 @@
-# Relay · Service report
+![Relay — Service monitoring](./cover.svg)
+
+**[Run locally](#run-locally) · [Metric definitions](#how-to-read-the-numbers) · [Data](data/service-usage.json) · [Tests](usage.test.js)**
+
+---
 
 Explore 30 days of requests, errors, latency and cost across eight services. Filter the chart by service, inspect missing records and export the current selection as CSV.
 

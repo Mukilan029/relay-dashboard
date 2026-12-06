@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" role="img" aria-label="Relay — Service monitoring">
+ <rect width="1200" height="292" rx="14" fill="#10362f"/>
+ <g font-family="DejaVu Sans,Arial,sans-serif">
+ <path d="M59 63h30" stroke="#b8e6ac" stroke-width="4"/>
+ <text x="104" y="70" fill="#b8e6ac" font-size="19" font-weight="bold" letter-spacing="3">SERVICE MONITORING</text>
+ <text x="55" y="168" fill="#fffaf2" font-size="76" font-weight="bold" letter-spacing="-3">Relay</text>
+ <text x="60" y="228" fill="#e0e5e8" font-size="23" xml:space="preserve">Node.js   /   JavaScript   /   CSV</text>
+ </g>
+ <polyline points="748,65 1115,65" stroke="#b8e6ac" stroke-width="1" opacity="0.27" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polyline points="748,120 1115,120" stroke="#b8e6ac" stroke-width="1" opacity="0.27" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polyline points="748,175 1115,175" stroke="#b8e6ac" stroke-width="1" opacity="0.27" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polyline points="748,230 1115,230" stroke="#b8e6ac" stroke-width="1" opacity="0.27" fill="none" stroke-linejoin="round" stroke-linecap="round"/><polyline points="752,191 775,183 798,205 821,152 844,160 867,127 890,168 913,156 936,176 959,130 982,136 1005,104 1028,120 1051,85 1074,99 1097,53" stroke="#b8e6ac" stroke-width="5" opacity="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1097" cy="53" r="10" fill="#ffab7e"/>
+</svg>
