@@ -322,3 +322,19 @@ dd{font:600 14px var(--mono);text-align:right}
   #services{break-before:page}
   tr,.middle{break-inside:avoid}
 }
+
+@media screen {
+  #overview h1 {letter-spacing:-.045em;font-weight:500}
+  #overview h1::before {content:"OPERATIONS    /    DAILY REVIEW";display:block;font:600 11px/1.5 var(--mono);letter-spacing:.13em;color:var(--green);margin-bottom:8px}
+  #metrics {background:#f2f4eb;border-block:1px solid #bcc9bc}
+  #metrics > :first-child {padding-inline-start:16px}
+  #metrics > :last-child {padding-inline-end:16px}
+  #services thead th {background:#e9efe6;color:var(--ink)}
+  #services tbody tr:focus-within {outline:2px solid var(--green);outline-offset:-2px}
+  #faq summary {font-weight:600}
+  #faq details[open] summary {color:var(--green)}
+  @media(min-width:1000px) {
+    .panel.insights {border-inline-start:1px solid var(--rule);padding-inline-start:24px}
+    #services tbody td {padding-block:11px}
+  }
+}
