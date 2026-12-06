@@ -1,10 +1,6 @@
 ![Relay — Service monitoring](./cover.svg)
 
-**[Run locally](#run-locally) · [Metric definitions](#how-to-read-the-numbers) · [Data](data/service-usage.json) · [Tests](usage.test.js)**
-
----
-
-Explore 30 days of requests, errors, latency and cost across eight services. Filter the chart by service, inspect missing records and export the current selection as CSV.
+**Search handled slightly less traffic in the last week of October, but failures more than tripled.** Relay puts the daily numbers for eight services next to one another so you can check when the change started.
 
 | October · Search | Oct 17–23 | Oct 24–30 |
 | :--- | ---: | ---: |
@@ -25,11 +21,11 @@ Open [localhost:3000](http://127.0.0.1:3000). Press **1**, **2** or **3** to swi
 
 ## Investigate the change
 
-Open **search**. It handled slightly less traffic in October 24–30 than in October 17–23, yet failures went from 13,495 to 42,156. The error rate rose from 0.84% to 2.70%. The highest daily p95 more than doubled, from 598 ms to 1,389 ms. I’d check what changed around October 21, when both measures started climbing.
+Start around October 21. Both the error rate and daily p95 began climbing there, a few days before the comparison window opens.
 
 Click **Show only search** to see that service on the chart. Its 2.70% error rate covers October 24–30. The table starts with the full October 1–30 range, when 1.14% of search requests failed. The service and date controls also determine which records go into the CSV. The search field above the table only narrows the rows.
 
-Press `/` to find a service or jump to a section. Use `1`, `2` and `3` to switch between requests, error rate and latency. Focus the chart and use the left and right arrows to read daily values. Shaded strips mark weekends.
+Press `/` to find a service. The shaded strips on the chart mark weekends.
 
 ## How to read the numbers
 
