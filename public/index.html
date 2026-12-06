@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relay · Service overview</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body><a class="skip" href="#overview">Skip to content</a><div id="progress"></div>
+  <header><div class="wrap bar">
+    <a class="brand" href="#overview"><img src="/mark.svg" width="32" alt="">Relay</a>
+    <nav id="links"><a href="#overview">Overview</a><a href="#services">Services</a><button class="plain" id="quality">Data quality</button><a href="#faq">FAQ</a></nav>
+<div class="tools"><button id="find" aria-label="Search dashboard"><i data-i="Search"></i><span>Search</span></button><button id="menu" aria-expanded="false">Menu</button>
+<button id="copy" aria-label="Copy summary" title="Copy summary"><i data-i="Copy"></i><span>Copy summary</span></button><button id="printReport" aria-label="Print" title="Print"><i data-i="Printer"></i></button><button id="export"><i data-i="Download"></i>Export CSV</button>
+    </div>
+  </div></header>
+  <main tabindex="-1" class="wrap" id="overview">
+    <div class="heading">
+      <div><h1>Service report</h1><div id="scope" class="muted"></div></div>
+      <div class="filters">
+        <div class="select"><i data-i="Layers"></i><select id="service" aria-label="Filter by service"></select><i data-i="ChevronDown"></i></div>
+        <div class="date-wrap">
+          <button id="range" aria-expanded="false" aria-controls="calendar"><i data-i="CalendarDays"></i><span id="rangeText">Date range</span><i data-i="ChevronDown"></i></button>
+          <form id="calendar" class="panel" hidden>
+            <div class="presets"><button type="button" value="7">Last 7 days</button><button type="button" value="14">Last 14 days</button><button type="button" value="0">All dates</button></div>
+            <label>From<input type="date" id="start" required></label>
+            <label>Through<input type="date" id="end" required></label>
+            <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Apply dates</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status">Loading service data…</p>
+    <div id="dashboard" hidden>
+
+      <section id="metrics" aria-label="Key metrics"></section>
+      <div class="middle">
+        <section class="panel chart">
+          <div class="section-head"><h2 id="chartTitle">Daily trend</h2>
+            <div class="tabs" id="tabs" aria-label="Chart metric"></div>
+          </div>
+          <div id="graph" tabindex="0" role="group" aria-label="Daily chart. Use left and right arrows to explore values."></div>
+        </section>
+        <section class="panel insights">
+          <div class="section-head"><h2 id="review">Error review</h2><button class="plain help" aria-label="How are services ranked?" id="explain"><i data-i="CircleHelp"></i></button></div>
+          <div id="alerts"></div>
+        </section>
+      </div>
+      <section id="services" class="panel">
+        <div class="section-head"><h2>Service breakdown <span id="count"></span></h2>
+        <label class="search"><i data-i="Search"></i><input id="search" type="search" placeholder="Search services" aria-label="Search services"></label></div>
+        <div id="period"></div><div class="table-wrap"><table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table></div>
+        <div id="costnote"></div><div id="definition"></div><div id="none" hidden></div>
+      </section>
+      <p class="keys"><kbd>/</kbd> Search <kbd>1</kbd> Requests <kbd>2</kbd> Errors <kbd>3</kbd> Latency <kbd>←</kbd> <kbd>→</kbd> Explore dates</p><section id="faq"><h2>Reading the report</h2>
+<details><summary>How can a day be missing if the report covers 30 dates?</summary>October 19 has seven of eight records. Only web-gateway is missing. The daily average counts dates with any traffic report, including partial dates. Missing values are never filled with zero.</details>
+<details><summary>Why does traffic dip every week?</summary>Requests fall on weekends in the October file. Each point is the sum of that date’s recorded requests. Select Requests and hover or use the arrow keys to check the values.</details>
+<details><summary>How are services ranked?</summary>We compare two adjacent windows of up to seven days. A rise of at least 0.25 percentage points and one estimated extra failure qualifies. We show the two largest estimates. Missing days or no traffic prevent a comparison.</details>
+<details><summary>What does peak p95 mean?</summary>It’s the highest daily 95th percentile reported by any selected service. We can’t calculate a combined percentile from daily summaries.</details>
+</section><footer><span id="foot"></span><button class="plain" id="reset"><i data-i="RefreshCw"></i>Reset filters</button></footer><div class="utility"><span id="updated"></span><button id="note">Private note</button><button id="privacy">Cookie settings</button></div>
+<div class="float"><button id="topBtn" hidden aria-label="Back to top">↑</button><button id="contact" aria-label="Contact by email"><i data-i="Mail"></i></button></div>
+<aside id="cookies" hidden>Allow a preference cookie and local campaign tracking? Campaign details stay in this tab.<button id="yes">Allow</button><button id="no">Decline</button></aside><div role="status" id="toast" hidden></div>
+    </div>
+  </main>
+  <dialog aria-labelledby="modalTitle">
+    <div class="section-head"><h2 id="modalTitle"></h2><button class="plain" id="close" aria-label="Close"><i data-i="X"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+<dialog id="confirmBox" aria-labelledby="confirmTitle">
+  <form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmMessage"></p>
+    <div class="actions"><button value="cancel" autofocus>Cancel</button><button value="ok" class="primary" id="confirmAction"></button></div>
+  </form>
+</dialog>
+</body>
+</html>
