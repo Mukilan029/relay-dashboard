@@ -1,8 +1,25 @@
-# Relay
+# Relay · Service report
 
-A morning dashboard for eight services. Run `node server.js` from this folder with Node.js 20 or newer, then open [localhost:3000](http://127.0.0.1:3000). There’s nothing to install. Run `node --test` for the data checks.
+Explore 30 days of requests, errors, latency and cost across eight services. Filter the chart by service, inspect missing records and export the current selection as CSV.
 
-## Where I’d start
+| October · Search | Oct 17–23 | Oct 24–30 |
+| :--- | ---: | ---: |
+| Failed requests | 13,495 | 42,156 |
+| Error rate | 0.84% | 2.70% |
+| Highest daily p95 | 598 ms | 1,389 ms |
+
+## Run locally
+
+Use Node.js 20 or newer. No package installation is required.
+
+```sh
+node --test
+node server.js
+```
+
+Open [localhost:3000](http://127.0.0.1:3000). Press **1**, **2** or **3** to switch metrics, then use the arrow keys to explore daily values.
+
+## Investigate the change
 
 Open **search**. It handled slightly less traffic in October 24–30 than in October 17–23, yet failures went from 13,495 to 42,156. The error rate rose from 0.84% to 2.70%. The highest daily p95 more than doubled, from 598 ms to 1,389 ms. I’d check what changed around October 21, when both measures started climbing.
 
