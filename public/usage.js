@@ -5,7 +5,10 @@ export function offset(date, days) {
 
 export function dates(start, end) {
   const result = []
-  for (let date = start; date <= end; date = offset(date, 1)) result.push(date)
+  for (let date = start; date <= end; date = offset(date, 1)) {
+    result.push(date)
+    if (date === end) break
+  }
   return result
 }
 
@@ -77,6 +80,34 @@ export function summarize(rows) {
     rate: requests ? 100 * errors / requests : null,
     latency, cost: cents === null ? null : cents / 100
   }
+}
+
+// A date can contribute to the average even if one service failed to report.
+export function coverage(rows, days, services) {
+  const counts = new Map()
+  for (const { date } of rows) counts.set(date, (counts.get(date) ?? 0) + 1)
+  let complete = 0, partial = 0
+  for (const date of days) {
+    if (counts.get(date) === services) complete++
+    else if (counts.has(date)) partial++
+  }
+  return { complete, partial, reported: complete + partial, absent: days.length - complete - partial }
+}
+
+export function missingRecords(rows, days, services, limit = 5) {
+  const seen = new Map()
+  for (const { service, date } of rows) {
+    if (!seen.has(service)) seen.set(service, new Set())
+    seen.get(service).add(date)
+  }
+  const sample = []
+  for (const service of services) {
+    for (const date of days) {
+      if (sample.length >= limit) return sample
+      if (!seen.get(service)?.has(date)) sample.push({ service, date })
+    }
+  }
+  return sample
 }
 
 export function series(rows, days) {

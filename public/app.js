@@ -1,4 +1,4 @@
-import { normalize, dates, offset, summarize, series, serviceStats } from './usage.js'
+import { coverage, missingRecords, normalize, dates, offset, summarize, series, serviceStats } from './usage.js'
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 let previousLine, firstDraw = true
@@ -102,12 +102,16 @@ function axisRange(key,min,max) {
 }
 function renderMetrics() {
   const totals = summarize(filtered)
+  const expected = $('service').value ? 1 : $('service').options.length - 1
+  const { reported, partial } = coverage(filtered, days, expected)
+  const average = reported ? fmt(totals.requests / reported) + ' avg. over ' + reported +
+    (reported === 1 ? ' day' : ' days') + (partial ? ' (' + partial + ' partial)' : '') : 'No data'
   const peak = filtered.find(r => r.latency === totals.latency && r.latency !== null)
   $('metrics').innerHTML = Object.entries(measures).map(([key,m]) => {
     const values = daily.map(d => d[key]), valid = values.filter(v => v !== null)
     const min = Math.min(...valid), max = Math.max(...valid)
     const caption = {
-      requests: totals.requests === null ? 'No data' : fmt(totals.requests / daily.filter(d=>d.requests!==null).length) + ' avg. over ' + daily.filter(d=>d.requests!==null).length + ' reported dates',
+      requests: average,
       rate: fmt(totals.errors) + ' failed requests',
       latency: peak ? esc(peak.service) + ' · ' + dateLabel(peak.date) : 'No measurements'
     }[key]
@@ -125,6 +129,7 @@ function renderChart() {
     `<button data-key="${k}" aria-pressed="${k===metric}">${v.short}</button>`).join('')
   const values = daily.map(d=>d[metric]), valid = values.filter(v=>v!==null)
   graph.onpointermove = graph.onfocus = graph.onkeydown = graph.onblur = graph.onpointerleave = null
+  $('tabs').style.setProperty('--index', Object.keys(measures).indexOf(metric))
   if (!valid.length) { graph.innerHTML = '<p class="empty">No measurements for these dates.</p>'; return }
   const w = graph.clientWidth - 94, h = graph.clientHeight - 44
   const peak = Math.max(...valid) || 1
@@ -145,7 +150,6 @@ function renderChart() {
     return `<rect x="${left}" width="${Math.min(w,x(i)+half)-left}" height="${h}" fill="#edf0e9"/>`
   }).join('')
   const baseline = metric==='rate' && mean!==null ? `<path d="M0 ${h*(1-mean/max)}h${w}" stroke="#435865" stroke-dasharray="6 4"/>` : ''
-  $('tabs').style.setProperty('--index',Object.keys(measures).indexOf(metric))
   graph.innerHTML = `<svg width="100%" height="100%" aria-hidden="true" style="color:${m.color}"><g transform="translate(58,13)">${weekends}${grid}${baseline}${labels}${plot(values,w,h,'area',0,max)}
     <g id="cursor" visibility="hidden"><path d="M0 0v${h}" stroke="#8490aa" stroke-dasharray="4 3"/><circle r="5" fill="currentColor" stroke="white" stroke-width="2"/></g></g></svg>
     <div id="tooltip" role="status" hidden></div>`
@@ -261,16 +265,12 @@ function modal(title, html) {
 }
 function showQuality() {
   const a = data.audit
-  const missing = []
-  const allDays = dates(first, last)
-  for (const {value} of $('service').options) {
-    if (!value) continue
-    const seen = new Set(data.rows.filter(r=>r.service===value).map(r=>r.date))
-    for (const day of allDays) if (!seen.has(day)) missing.push(esc(value)+' on '+dateLabel(day))
-  }
+  const services = Array.from($('service').options, option => option.value).filter(Boolean)
+  const missing = missingRecords(data.rows, dates(first, last), services)
+    .map(({ service, date }) => esc(service) + ' on ' + dateLabel(date, true))
   modal('Data quality',`<p>All dates and services in the loaded file.</p>
     <dl>${Object.entries({'Source rows':a.input,'Daily records kept':data.rows.length,'Exact repeats skipped':a.duplicates,'Conflicting repeats skipped':a.conflicts,'Invalid rows skipped':a.invalid,'Records without latency':a.missingLatency,'Missing or negative costs':a.missingCost,'Missing service days':a.gaps}).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-    ${missing.length ? `<p><b>Missing records</b><br>${missing.slice(0,5).join(', ')}${missing.length>5?'…':''}</p>` : ''}
+    ${missing.length ? `<p><b>Missing records</b><br>${missing.join(', ')}${a.gaps>missing.length?'…':''}</p>` : ''}
     <p>Each service gets one record per day. The first valid entry wins. Missing days stay blank. Peak p95 is the highest reported daily p95. Missing latency and negative costs are omitted only from their respective metrics.</p>
     ${a.excluded.map(r=>`<p><b>${esc(r.service)} · ${dateLabel(r.date)}</b><br>The second record conflicts with an earlier entry. Its ${fmt(r.requests)} requests are excluded pending confirmation.</p>`).join('')}
     <label class="upload">Open a local JSON file<input id="file" type="file" accept=".json,application/json"></label><p id="error" role="alert"></p>
